@@ -78,6 +78,8 @@ def encode_dense(s):
 
 
 def encode(s):
+    if not s:
+        return b""
     if not s.strip(s[:1]):
         return s[:1] + str(len(s)).encode()
     if len(s) < 8192:
