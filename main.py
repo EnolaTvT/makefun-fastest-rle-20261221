@@ -47,7 +47,7 @@ def encode_sparse(s):
         if length < 10:
             parts.append(PAIRS[(s[i] << 4) | length])
         else:
-            parts.append(bytes([s[i]]) + str(length).encode())
+            parts.append(bytes((s[i],)) + str(length).encode())
         pos = j + 1
         i = d.find(b"\x00", j)
     parts.append(view[pos * 2 :])
